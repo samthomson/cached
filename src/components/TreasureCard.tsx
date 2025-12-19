@@ -8,6 +8,7 @@ import { MapPin, Calendar, ExternalLink } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { decode } from 'ngeohash';
 import { useState, useEffect } from 'react';
+import { nip19 } from 'nostr-tools';
 
 interface TreasureCardProps {
   event: NostrEvent;
@@ -78,8 +79,22 @@ export function TreasureCard({ event }: TreasureCardProps) {
     }
   }, [geohash, location]);
 
-  // Create treasures.to URL
-  const treasuresUrl = `https://treasures.to/treasure/${dTag}`;
+  // Get relay hints from the event tags
+  const relayHints = event.tags
+    .filter(([name]) => name === 'r')
+    .map(([_, relay]) => relay)
+    .filter(Boolean);
+
+  // Create naddr for the geocache
+  const naddr = nip19.naddrEncode({
+    pubkey: event.pubkey,
+    kind: 37516,
+    identifier: dTag,
+    relays: relayHints.length > 0 ? relayHints : undefined
+  });
+
+  // Create treasures.to URL with naddr
+  const treasuresUrl = `https://treasures.to/${naddr}`;
 
   return (
     <Card className="overflow-hidden hover:shadow-md transition-all duration-200 hover:border-amber-300">
