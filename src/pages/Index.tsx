@@ -3,12 +3,12 @@ import { useTreasures } from '@/hooks/useTreasures';
 import { TreasureCard } from '@/components/TreasureCard';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { MapPin, Sparkles, RefreshCw } from 'lucide-react';
+import { Clock, Sparkles, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const Index = () => {
   useSeoMeta({
-    title: 'Cached - Latest Nostr Geocaches',
+    title: 'cached - Latest Nostr Geocaches',
     description: 'Track the newest geocaches on Nostr in real-time. Fresh finds, cached for you.',
   });
 
@@ -22,11 +22,11 @@ const Index = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded bg-green-600 dark:bg-green-500 flex items-center justify-center">
-                <MapPin className="h-5 w-5 text-white" />
+                <Clock className="h-5 w-5 text-white" />
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
-                  Cached
+                  cached
                 </h1>
                 <p className="text-sm text-neutral-600 dark:text-neutral-400">
                   Latest geocaches on Nostr
@@ -82,7 +82,7 @@ const Index = () => {
             <CardContent className="py-12 px-8 text-center">
               <div className="max-w-sm mx-auto space-y-4">
                 <div className="h-16 w-16 rounded-full bg-red-100 dark:bg-red-900/20 flex items-center justify-center mx-auto">
-                  <MapPin className="h-8 w-8 text-red-600 dark:text-red-400" />
+                  <Clock className="h-8 w-8 text-red-600 dark:text-red-400" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-lg mb-2">Failed to load geocaches</h3>
@@ -151,7 +151,7 @@ const Index = () => {
               </a>
               <span>•</span>
               <a
-                href="https://nostrhub.io/naddr1qvzqqqyj3spzppscgyy746fhmrt0nq955z6xmf80pkvrat0yq0hpknqtd00z8z68qy28wumn8ghj7un9d3shjtnyv9kh2uewd9hsqxmjd9ekjmn894kkzun0dahz6er4vd4j6wpkxyurgvfs8yxufrfp"
+                href="https://nostrhub.io/naddr1qvzqqqrcvypzppscgyy746fhmrt0nq955z6xmf80pkvrat0yq0hpknqtd00z8z68qy28wumn8ghj7un9d3shjtnyv9kh2uewd9hsqyt8v4hkxctrdp5kueedv4mx2mn5wvlg7zat"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-green-700 dark:text-green-400 hover:underline"
