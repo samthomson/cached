@@ -138,17 +138,38 @@ const Index = () => {
       {/* Footer */}
       <footer className="border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 mt-16">
         <div className="container mx-auto px-4 py-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-neutral-600 dark:text-neutral-400">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-col items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400">
+            <div className="flex items-center gap-1.5">
               <span>Powered by</span>
               <a
-                href="https://treasures.to"
+                href="https://nostr.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-green-700 dark:text-green-400 hover:underline"
               >
+                Nostr
+              </a>
+              <span>•</span>
+              <a
+                href="https://nostrhub.io/naddr1qvzqqqyj3spzppscgyy746fhmrt0nq955z6xmf80pkvrat0yq0hpknqtd00z8z68qy28wumn8ghj7un9d3shjtnyv9kh2uewd9hsqxmjd9ekjmn894kkzun0dahz6er4vd4j6wpkxyurgvfs8yxufrfp"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-green-700 dark:text-green-400 hover:underline"
+              >
+                Kind 37516
+              </a>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span>Check out</span>
+              <a
+                href="https://treasures.to"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-neutral-900 dark:text-neutral-100 hover:underline"
+              >
                 treasures.to
               </a>
+              <span>for the full geocaching experience</span>
             </div>
             <a
               href="https://shakespeare.diy"
