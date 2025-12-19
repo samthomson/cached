@@ -8,8 +8,8 @@ import { Button } from '@/components/ui/button';
 
 const Index = () => {
   useSeoMeta({
-    title: 'Cache Chronicle - Latest Nostr Geocaches',
-    description: 'Track the newest geocaches on Nostr in real-time. Your chronicle of hidden adventures waiting to be discovered.',
+    title: 'Cached - Latest Nostr Geocaches',
+    description: 'Track the newest geocaches on Nostr in real-time. Fresh finds, cached for you.',
   });
 
   const { data: treasures, isLoading, error, refetch, isRefetching } = useTreasures(50);
@@ -26,7 +26,7 @@ const Index = () => {
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
-                  Cache Chronicle
+                  Cached
                 </h1>
                 <p className="text-sm text-neutral-600 dark:text-neutral-400">
                   Latest geocaches on Nostr
