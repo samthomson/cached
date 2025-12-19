@@ -51,22 +51,24 @@ const Index = () => {
       <main className="container mx-auto px-4 py-8">
         {/* Loading State */}
         {isLoading && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[...Array(6)].map((_, i) => (
+          <div className="space-y-3">
+            {[...Array(8)].map((_, i) => (
               <Card key={i}>
-                <CardContent className="p-6 space-y-4">
-                  <div className="flex items-center gap-3">
-                    <Skeleton className="h-10 w-10 rounded-full" />
-                    <div className="space-y-2 flex-1">
-                      <Skeleton className="h-4 w-24" />
-                      <Skeleton className="h-3 w-16" />
+                <CardContent className="p-3">
+                  <div className="flex gap-3">
+                    <Skeleton className="h-20 w-20 rounded" />
+                    <div className="flex-1 space-y-2">
+                      <Skeleton className="h-4 w-3/4" />
+                      <Skeleton className="h-3 w-full" />
+                      <Skeleton className="h-3 w-2/3" />
+                      <div className="flex items-center justify-between pt-1">
+                        <div className="flex items-center gap-2">
+                          <Skeleton className="h-5 w-5 rounded-full" />
+                          <Skeleton className="h-3 w-20" />
+                        </div>
+                        <Skeleton className="h-3 w-12" />
+                      </div>
                     </div>
-                  </div>
-                  <Skeleton className="h-48 w-full rounded-lg" />
-                  <div className="space-y-2">
-                    <Skeleton className="h-5 w-3/4" />
-                    <Skeleton className="h-4 w-full" />
-                    <Skeleton className="h-4 w-5/6" />
                   </div>
                 </CardContent>
               </Card>
@@ -115,16 +117,16 @@ const Index = () => {
           </Card>
         )}
 
-        {/* Treasures Grid */}
+        {/* Treasures List */}
         {!isLoading && treasures && treasures.length > 0 && (
           <>
-            <div className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
+            <div className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
               <Sparkles className="h-4 w-4 text-amber-600" />
               <span>
                 Showing {treasures.length} treasure{treasures.length !== 1 ? 's' : ''}
               </span>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="space-y-3">
               {treasures.map((treasure) => (
                 <TreasureCard key={treasure.id} event={treasure} />
               ))}
