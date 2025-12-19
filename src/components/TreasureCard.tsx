@@ -97,11 +97,11 @@ export function TreasureCard({ event }: TreasureCardProps) {
   const treasuresUrl = `https://treasures.to/${naddr}`;
 
   return (
-    <Card className="overflow-hidden hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+    <Card className="overflow-hidden hover:border-green-500 dark:hover:border-green-600 transition-colors">
       <CardContent className="p-3">
         <div className="flex gap-3">
           {/* Image thumbnail - small square with placeholder */}
-          <div className="relative w-20 h-20 rounded overflow-hidden bg-zinc-100 dark:bg-zinc-800 flex-shrink-0">
+          <div className="relative w-20 h-20 rounded overflow-hidden bg-neutral-100 dark:bg-neutral-800 flex-shrink-0">
             {imageUrl ? (
               <img
                 src={imageUrl}
@@ -109,8 +109,8 @@ export function TreasureCard({ event }: TreasureCardProps) {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center bg-zinc-200 dark:bg-zinc-700">
-                <MapPin className="h-8 w-8 text-zinc-400 dark:text-zinc-500" />
+              <div className="w-full h-full flex items-center justify-center bg-neutral-200 dark:bg-neutral-700">
+                <MapPin className="h-8 w-8 text-neutral-400 dark:text-neutral-500" />
               </div>
             )}
           </div>
@@ -118,16 +118,16 @@ export function TreasureCard({ event }: TreasureCardProps) {
           {/* Content */}
           <div className="flex-1 min-w-0 space-y-1">
             <div className="flex items-start justify-between gap-2">
-              <h3 className="font-semibold text-sm line-clamp-1 text-zinc-900 dark:text-zinc-100">{title}</h3>
+              <h3 className="font-semibold text-sm line-clamp-1 text-neutral-900 dark:text-neutral-100">{title}</h3>
               {difficulty && (
-                <Badge variant="outline" className="text-xs flex-shrink-0">
+                <Badge variant="outline" className="text-xs flex-shrink-0 border-green-600 text-green-700 dark:border-green-500 dark:text-green-400">
                   {difficulty}
                 </Badge>
               )}
             </div>
 
             {event.content && (
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2">
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-2">
                 {event.content}
               </p>
             )}
@@ -135,8 +135,8 @@ export function TreasureCard({ event }: TreasureCardProps) {
             {/* Location */}
             {locationName && (
               <div className="flex items-center gap-1.5">
-                <MapPin className="h-3 w-3 text-zinc-500 dark:text-zinc-400 flex-shrink-0" />
-                <span className="text-xs text-zinc-600 dark:text-zinc-400 truncate">
+                <MapPin className="h-3 w-3 text-green-600 dark:text-green-500 flex-shrink-0" />
+                <span className="text-xs text-neutral-600 dark:text-neutral-400 truncate">
                   {locationName}
                 </span>
               </div>
@@ -144,7 +144,7 @@ export function TreasureCard({ event }: TreasureCardProps) {
 
             {/* Date and Author */}
             <div className="flex items-center justify-between gap-2 pt-0.5">
-              <div className="flex items-center gap-2 min-w-0 text-xs text-zinc-500 dark:text-zinc-500">
+              <div className="flex items-center gap-2 min-w-0 text-xs text-neutral-500 dark:text-neutral-500">
                 <Calendar className="h-3 w-3 flex-shrink-0" />
                 <span className="truncate">
                   {formattedDate} ({relativeTime})
@@ -155,7 +155,7 @@ export function TreasureCard({ event }: TreasureCardProps) {
                 href={treasuresUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-zinc-900 dark:text-zinc-100 hover:underline flex-shrink-0"
+                className="inline-flex items-center gap-1 text-xs font-medium text-green-700 dark:text-green-400 hover:underline flex-shrink-0"
               >
                 <ExternalLink className="h-3 w-3" />
               </a>
@@ -165,11 +165,11 @@ export function TreasureCard({ event }: TreasureCardProps) {
             <div className="flex items-center gap-1.5">
               <Avatar className="h-4 w-4 flex-shrink-0">
                 <AvatarImage src={profileImage} alt={displayName} />
-                <AvatarFallback className="bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-[10px]">
+                <AvatarFallback className="bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-300 text-[10px]">
                   {displayName.slice(0, 2).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
-              <span className="text-xs text-zinc-600 dark:text-zinc-400 truncate">{displayName}</span>
+              <span className="text-xs text-neutral-600 dark:text-neutral-400 truncate">{displayName}</span>
             </div>
           </div>
         </div>

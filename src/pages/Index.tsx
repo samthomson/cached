@@ -15,20 +15,20 @@ const Index = () => {
   const { data: treasures, isLoading, error, refetch, isRefetching } = useTreasures(50);
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
+    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950">
       {/* Header */}
-      <header className="border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 sticky top-0 z-10">
+      <header className="border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center">
-                <MapPin className="h-5 w-5 text-white dark:text-zinc-900" />
+              <div className="h-10 w-10 rounded bg-green-600 dark:bg-green-500 flex items-center justify-center">
+                <MapPin className="h-5 w-5 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+                <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
                   Cache Chronicle
                 </h1>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                <p className="text-sm text-neutral-600 dark:text-neutral-400">
                   Latest geocaches on Nostr
                 </p>
               </div>
@@ -103,8 +103,8 @@ const Index = () => {
           <Card className="border-dashed border-2">
             <CardContent className="py-12 px-8 text-center">
               <div className="max-w-sm mx-auto space-y-6">
-                <div className="h-20 w-20 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mx-auto">
-                  <Sparkles className="h-10 w-10 text-zinc-600 dark:text-zinc-400" />
+                <div className="h-20 w-20 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center mx-auto">
+                  <Sparkles className="h-10 w-10 text-neutral-600 dark:text-neutral-400" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-lg mb-2">No geocaches found</h3>
@@ -120,8 +120,8 @@ const Index = () => {
         {/* Treasures List */}
         {!isLoading && treasures && treasures.length > 0 && (
           <>
-            <div className="mb-4 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
-              <Sparkles className="h-4 w-4 text-zinc-600 dark:text-zinc-400" />
+            <div className="mb-4 flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+              <Sparkles className="h-4 w-4 text-green-600 dark:text-green-500" />
               <span>
                 Showing {treasures.length} geocache{treasures.length !== 1 ? 's' : ''}
               </span>
@@ -136,16 +136,16 @@ const Index = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 mt-16">
+      <footer className="border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 mt-16">
         <div className="container mx-auto px-4 py-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-zinc-600 dark:text-zinc-400">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-neutral-600 dark:text-neutral-400">
             <div className="flex items-center gap-2">
               <span>Powered by</span>
               <a
                 href="https://treasures.to"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-zinc-900 dark:text-zinc-100 hover:underline"
+                className="font-semibold text-green-700 dark:text-green-400 hover:underline"
               >
                 treasures.to
               </a>
@@ -154,7 +154,7 @@ const Index = () => {
               href="https://shakespeare.diy"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-zinc-900 dark:hover:text-zinc-100"
+              className="hover:text-neutral-900 dark:hover:text-neutral-100"
             >
               Vibed with Shakespeare
             </a>
