@@ -6,6 +6,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { MapPin, Calendar, ExternalLink } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
+import { decode } from 'ngeohash';
+import { useState, useEffect } from 'react';
 
 interface TreasureCardProps {
   event: NostrEvent;
@@ -14,13 +16,15 @@ interface TreasureCardProps {
 export function TreasureCard({ event }: TreasureCardProps) {
   const author = useAuthor(event.pubkey);
   const metadata: NostrMetadata | undefined = author.data?.metadata;
+  const [locationName, setLocationName] = useState<string>('');
 
   // Extract treasure data from tags
   const dTag = event.tags.find(([name]) => name === 'd')?.[1] || '';
-  const title = event.tags.find(([name]) => name === 'title')?.[1] || 'Untitled Treasure';
+  const title = event.tags.find(([name]) => name === 'name')?.[1] || event.tags.find(([name]) => name === 'title')?.[1] || 'Untitled Treasure';
   const location = event.tags.find(([name]) => name === 'location')?.[1] || '';
   const geohash = event.tags.find(([name]) => name === 'g')?.[1] || '';
-  const difficulty = event.tags.find(([name]) => name === 'difficulty')?.[1] || '';
+  const difficulty = event.tags.find(([name]) => name === 'D')?.[1] || event.tags.find(([name]) => name === 'difficulty')?.[1] || '';
+  const size = event.tags.find(([name]) => name === 'S')?.[1] || '';
   const imageUrl = event.tags.find(([name]) => name === 'image')?.[1] || '';
 
   // Get category tags (t tags)
@@ -41,18 +45,38 @@ export function TreasureCard({ event }: TreasureCardProps) {
   });
   const relativeTime = formatDistanceToNow(date, { addSuffix: true });
 
-  // Extract location info - try to parse country and city from location tag
-  const locationParts = location.split(',').map(s => s.trim()).filter(Boolean);
-  let city = '';
-  let country = '';
+  // Reverse geocode the geohash to get location
+  useEffect(() => {
+    if (geohash) {
+      const { latitude, longitude } = decode(geohash);
 
-  if (locationParts.length >= 2) {
-    // Assume format like "City, Country" or "City, State, Country"
-    country = locationParts[locationParts.length - 1];
-    city = locationParts[0];
-  } else if (locationParts.length === 1) {
-    country = locationParts[0];
-  }
+      // Use OpenStreetMap Nominatim for reverse geocoding
+      fetch(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`, {
+        headers: {
+          'User-Agent': 'TreasureFeed/1.0'
+        }
+      })
+        .then(res => res.json())
+        .then(data => {
+          const address = data.address || {};
+          const city = address.city || address.town || address.village || address.suburb || '';
+          const country = address.country || '';
+
+          if (city && country) {
+            setLocationName(`${city}, ${country}`);
+          } else if (country) {
+            setLocationName(country);
+          } else if (city) {
+            setLocationName(city);
+          }
+        })
+        .catch(() => {
+          // Silently fail - location just won't show
+        });
+    } else if (location) {
+      setLocationName(location);
+    }
+  }, [geohash, location]);
 
   // Create treasures.to URL
   const treasuresUrl = `https://treasures.to/treasure/${dTag}`;
@@ -61,16 +85,20 @@ export function TreasureCard({ event }: TreasureCardProps) {
     <Card className="overflow-hidden hover:shadow-md transition-all duration-200 hover:border-amber-300">
       <CardContent className="p-3">
         <div className="flex gap-3">
-          {/* Image thumbnail - small square */}
-          {imageUrl && (
-            <div className="relative w-20 h-20 rounded overflow-hidden bg-gray-100 flex-shrink-0">
+          {/* Image thumbnail - small square with placeholder */}
+          <div className="relative w-20 h-20 rounded overflow-hidden bg-gray-100 flex-shrink-0">
+            {imageUrl ? (
               <img
                 src={imageUrl}
                 alt={title}
                 className="w-full h-full object-cover"
               />
-            </div>
-          )}
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-100 to-orange-100">
+                <MapPin className="h-8 w-8 text-amber-400" />
+              </div>
+            )}
+          </div>
 
           {/* Content */}
           <div className="flex-1 min-w-0 space-y-1">
@@ -90,11 +118,11 @@ export function TreasureCard({ event }: TreasureCardProps) {
             )}
 
             {/* Location */}
-            {(city || country) && (
+            {locationName && (
               <div className="flex items-center gap-1.5">
                 <MapPin className="h-3 w-3 text-amber-600 flex-shrink-0" />
                 <span className="text-xs text-muted-foreground truncate">
-                  {city && country ? `${city}, ${country}` : city || country}
+                  {locationName}
                 </span>
               </div>
             )}
