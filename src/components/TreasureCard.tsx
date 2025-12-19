@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { MapPin, Calendar, ExternalLink } from 'lucide-react';
+import { formatDistanceToNow } from 'date-fns';
 
 interface TreasureCardProps {
   event: NostrEvent;
@@ -38,6 +39,20 @@ export function TreasureCard({ event }: TreasureCardProps) {
     day: 'numeric',
     year: 'numeric',
   });
+  const relativeTime = formatDistanceToNow(date, { addSuffix: true });
+
+  // Extract location info - try to parse country and city from location tag
+  const locationParts = location.split(',').map(s => s.trim()).filter(Boolean);
+  let city = '';
+  let country = '';
+
+  if (locationParts.length >= 2) {
+    // Assume format like "City, Country" or "City, State, Country"
+    country = locationParts[locationParts.length - 1];
+    city = locationParts[0];
+  } else if (locationParts.length === 1) {
+    country = locationParts[0];
+  }
 
   // Create treasures.to URL
   const treasuresUrl = `https://treasures.to/treasure/${dTag}`;
@@ -74,15 +89,23 @@ export function TreasureCard({ event }: TreasureCardProps) {
               </p>
             )}
 
-            <div className="flex items-center justify-between gap-2 pt-1">
-              <div className="flex items-center gap-2 min-w-0">
-                <Avatar className="h-5 w-5 flex-shrink-0">
-                  <AvatarImage src={profileImage} alt={displayName} />
-                  <AvatarFallback className="bg-amber-100 text-amber-800 text-xs">
-                    {displayName.slice(0, 2).toUpperCase()}
-                  </AvatarFallback>
-                </Avatar>
-                <span className="text-xs text-muted-foreground truncate">{displayName}</span>
+            {/* Location */}
+            {(city || country) && (
+              <div className="flex items-center gap-1.5">
+                <MapPin className="h-3 w-3 text-amber-600 flex-shrink-0" />
+                <span className="text-xs text-muted-foreground truncate">
+                  {city && country ? `${city}, ${country}` : city || country}
+                </span>
+              </div>
+            )}
+
+            {/* Date and Author */}
+            <div className="flex items-center justify-between gap-2 pt-0.5">
+              <div className="flex items-center gap-2 min-w-0 text-xs text-muted-foreground">
+                <Calendar className="h-3 w-3 flex-shrink-0" />
+                <span className="truncate">
+                  {formattedDate} ({relativeTime})
+                </span>
               </div>
 
               <a
@@ -93,6 +116,17 @@ export function TreasureCard({ event }: TreasureCardProps) {
               >
                 <ExternalLink className="h-3 w-3" />
               </a>
+            </div>
+
+            {/* Author */}
+            <div className="flex items-center gap-1.5">
+              <Avatar className="h-4 w-4 flex-shrink-0">
+                <AvatarImage src={profileImage} alt={displayName} />
+                <AvatarFallback className="bg-amber-100 text-amber-800 text-[10px]">
+                  {displayName.slice(0, 2).toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+              <span className="text-xs text-muted-foreground truncate">{displayName}</span>
             </div>
           </div>
         </div>
