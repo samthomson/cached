@@ -8,28 +8,28 @@ import { Button } from '@/components/ui/button';
 
 const Index = () => {
   useSeoMeta({
-    title: 'Treasure Feed - Newest Nostr Geocaches',
-    description: 'Discover the newest treasures and geocaches on Nostr. A real-time feed of hidden gems waiting to be found.',
+    title: 'Cache Chronicle - Latest Nostr Geocaches',
+    description: 'Track the newest geocaches on Nostr in real-time. Your chronicle of hidden adventures waiting to be discovered.',
   });
 
   const { data: treasures, isLoading, error, refetch, isRefetching } = useTreasures(50);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-white to-orange-50 dark:from-gray-950 dark:via-gray-900 dark:to-amber-950">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950">
       {/* Header */}
-      <header className="border-b bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg sticky top-0 z-10 shadow-sm">
+      <header className="border-b border-slate-200/50 dark:border-slate-800/50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl sticky top-0 z-10 shadow-sm">
         <div className="container mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg">
+              <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
                 <MapPin className="h-7 w-7 text-white" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
-                  Treasure Feed
+                <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">
+                  Cache Chronicle
                 </h1>
-                <p className="text-sm text-muted-foreground">
-                  Newest geocaches from treasures.to
+                <p className="text-sm text-slate-600 dark:text-slate-400">
+                  Latest geocaches on Nostr
                 </p>
               </div>
             </div>
@@ -38,7 +38,7 @@ const Index = () => {
               disabled={isRefetching}
               variant="outline"
               size="sm"
-              className="gap-2"
+              className="gap-2 border-slate-300 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-slate-800"
             >
               <RefreshCw className={`h-4 w-4 ${isRefetching ? 'animate-spin' : ''}`} />
               Refresh
@@ -78,16 +78,16 @@ const Index = () => {
 
         {/* Error State */}
         {error && (
-          <Card className="border-dashed border-2 border-red-200">
+          <Card className="border-dashed border-2 border-red-200 dark:border-red-900/50">
             <CardContent className="py-12 px-8 text-center">
               <div className="max-w-sm mx-auto space-y-4">
                 <div className="h-16 w-16 rounded-full bg-red-100 dark:bg-red-900/20 flex items-center justify-center mx-auto">
                   <MapPin className="h-8 w-8 text-red-600 dark:text-red-400" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-2">Failed to load treasures</h3>
+                  <h3 className="font-semibold text-lg mb-2">Failed to load geocaches</h3>
                   <p className="text-muted-foreground text-sm mb-4">
-                    {error instanceof Error ? error.message : 'An error occurred while fetching treasures'}
+                    {error instanceof Error ? error.message : 'An error occurred while fetching geocaches'}
                   </p>
                   <Button onClick={() => refetch()} variant="outline">
                     Try Again
@@ -103,13 +103,13 @@ const Index = () => {
           <Card className="border-dashed border-2">
             <CardContent className="py-12 px-8 text-center">
               <div className="max-w-sm mx-auto space-y-6">
-                <div className="h-20 w-20 rounded-full bg-gradient-to-br from-amber-100 to-orange-100 dark:from-amber-900/20 dark:to-orange-900/20 flex items-center justify-center mx-auto">
-                  <Sparkles className="h-10 w-10 text-amber-600 dark:text-amber-400" />
+                <div className="h-20 w-20 rounded-full bg-gradient-to-br from-blue-100 via-indigo-100 to-violet-100 dark:from-blue-900/20 dark:via-indigo-900/20 dark:to-violet-900/20 flex items-center justify-center mx-auto">
+                  <Sparkles className="h-10 w-10 text-indigo-600 dark:text-indigo-400" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-2">No treasures found</h3>
+                  <h3 className="font-semibold text-lg mb-2">No geocaches found</h3>
                   <p className="text-muted-foreground">
-                    No geocaches available at the moment. Check back soon for new treasures!
+                    No geocaches available at the moment. Check back soon for new adventures!
                   </p>
                 </div>
               </div>
@@ -120,10 +120,10 @@ const Index = () => {
         {/* Treasures List */}
         {!isLoading && treasures && treasures.length > 0 && (
           <>
-            <div className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
-              <Sparkles className="h-4 w-4 text-amber-600" />
+            <div className="mb-4 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+              <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
               <span>
-                Showing {treasures.length} treasure{treasures.length !== 1 ? 's' : ''}
+                Showing {treasures.length} geocache{treasures.length !== 1 ? 's' : ''}
               </span>
             </div>
             <div className="space-y-3">
@@ -136,16 +136,16 @@ const Index = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t bg-white/50 dark:bg-gray-900/50 backdrop-blur mt-16">
+      <footer className="border-t border-slate-200/50 dark:border-slate-800/50 bg-white/50 dark:bg-slate-900/50 backdrop-blur mt-16">
         <div className="container mx-auto px-4 py-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-600 dark:text-slate-400">
             <div className="flex items-center gap-2">
               <span>Powered by</span>
               <a
                 href="https://treasures.to"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-amber-700 hover:text-amber-800 hover:underline"
+                className="font-semibold text-indigo-700 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 hover:underline"
               >
                 treasures.to
               </a>
@@ -154,7 +154,7 @@ const Index = () => {
               href="https://shakespeare.diy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
             >
               Vibed with Shakespeare
             </a>
